@@ -39,7 +39,7 @@ public class GuestUserFlowsTests : BaseTest
         profilePage.openRegisterFromNotice();
 
         Assert.That(registerPage.isOnRegisterPage(), Is.True);
-        Assert.That(registerPage.isRegisterHeadingVisible(), Is.True);
+        Assert.That(registerPage.isElementVisible(RegisterPage.RegisterElement.RegisterHeading), Is.True);
     }
 
     /// <summary>
