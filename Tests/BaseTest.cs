@@ -1,5 +1,6 @@
 using AutomationFramework.Utilities.Configuration;
 using AutomationFramework.Utilities.Driver;
+using AutomationFramework.Pages;
 using NUnit.Framework;
 
 namespace AutomationFramework.Tests;
@@ -29,5 +30,25 @@ public abstract class BaseTest
     public void tearDown()
     {
         DriverManager.QuitDriver();
+    }
+    
+    /// <summary>
+    /// Creates and opens the profile page using the configured base URL.
+    /// </summary>
+    protected ProfilePage openProfilePage()
+    {
+        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
+        profilePage.open(Settings.BaseUrl);
+        return profilePage;
+    }
+
+    /// <summary>
+    /// Creates and opens the login page using the configured base URL.
+    /// </summary>
+    protected LoginPage openLoginPage()
+    {
+        var loginPage = new LoginPage(DriverManager.CurrentDriver);
+        loginPage.open(Settings.BaseUrl);
+        return loginPage;
     }
 }

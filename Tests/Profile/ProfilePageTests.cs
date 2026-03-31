@@ -16,9 +16,7 @@ public class ProfilePageTests : BaseTest
     [Test]
     public void profilePage_shouldDisplayProfileNavigationLink()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
-
-        profilePage.open(Settings.BaseUrl);
+        var profilePage = openProfilePage();
 
         Assert.That(profilePage.isProfileNavigationLinkVisible(), Is.True);
     }
@@ -29,9 +27,7 @@ public class ProfilePageTests : BaseTest
     [Test]
     public void profilePage_shouldDisplayLoginLinkForGuests()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
-
-        profilePage.open(Settings.BaseUrl);
+        var profilePage = openProfilePage();
 
         Assert.That(profilePage.isLoginLinkVisible(), Is.True);
     }
@@ -42,9 +38,7 @@ public class ProfilePageTests : BaseTest
     [Test]
     public void profilePage_shouldDisplayRegisterLinkForGuests()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
-
-        profilePage.open(Settings.BaseUrl);
+        var profilePage = openProfilePage();
 
         Assert.That(profilePage.isRegisterLinkVisible(), Is.True);
     }

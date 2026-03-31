@@ -10,17 +10,21 @@ namespace AutomationFramework.Tests.E2E;
 [TestFixture]
 public class GuestUserFlowsTests : BaseTest
 {
+    private void navigateFromProfileNotice(Action<ProfilePage> noticeNavigationAction)
+    {
+        var profilePage = openProfilePage();
+        noticeNavigationAction(profilePage);
+    }
+
     /// <summary>
     /// Validates that a guest can move from Profile notice to Login page.
     /// </summary>
     [Test]
     public void e2e_guestFromProfile_canNavigateToLoginPage()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
         var loginPage = new LoginPage(DriverManager.CurrentDriver);
 
-        profilePage.open(Settings.BaseUrl);
-        profilePage.openLoginFromNotice();
+        navigateFromProfileNotice(p => p.openLoginFromNotice());
 
         Assert.That(loginPage.isOnLoginPage(), Is.True);
         Assert.That(loginPage.isLoginFormVisible(), Is.True);
@@ -32,11 +36,9 @@ public class GuestUserFlowsTests : BaseTest
     [Test]
     public void e2e_guestFromProfile_canNavigateToRegisterPage()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
         var registerPage = new RegisterPage(DriverManager.CurrentDriver);
 
-        profilePage.open(Settings.BaseUrl);
-        profilePage.openRegisterFromNotice();
+        navigateFromProfileNotice(p => p.openLoginFromNotice());
 
         Assert.That(registerPage.isOnRegisterPage(), Is.True);
         Assert.That(registerPage.isElementVisible(RegisterPage.RegisterElement.RegisterHeading), Is.True);
@@ -48,10 +50,9 @@ public class GuestUserFlowsTests : BaseTest
     [Test]
     public void e2e_guestFromLogin_canNavigateToBookStorePage()
     {
-        var loginPage = new LoginPage(DriverManager.CurrentDriver);
+        var loginPage = openLoginPage();
         var bookStorePage = new BookStorePage(DriverManager.CurrentDriver);
 
-        loginPage.open(Settings.BaseUrl);
         loginPage.openBookStore();
 
         Assert.That(bookStorePage.isOnBookStorePage(), Is.True);
