@@ -8,12 +8,12 @@ namespace AutomationFramework.Tests.Example;
 public class HomePageTests : BaseTest
 {
     [Test]
-    public void HomePage_Title_Should_Not_Be_Empty()
+    public void HomePage_Title_ShouldNotBeEmpty()
     {
         var page = new HomePage(DriverManager.CurrentDriver);
 
-        page.open(Settings.BaseUrl);
-        var title = page.getPageTitle();
+        page.Open(Settings.BaseUrl);
+        var title = page.GetPageTitle();
 
         Assert.That(title, Is.Not.Empty);
     }

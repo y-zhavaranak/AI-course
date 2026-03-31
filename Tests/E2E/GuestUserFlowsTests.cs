@@ -10,9 +10,9 @@ namespace AutomationFramework.Tests.E2E;
 [TestFixture]
 public class GuestUserFlowsTests : BaseTest
 {
-    private void navigateFromProfileNotice(Action<ProfilePage> noticeNavigationAction)
+    private void NavigateFromProfileNotice(Action<ProfilePage> noticeNavigationAction)
     {
-        var profilePage = openProfilePage();
+        var profilePage = OpenProfilePage();
         noticeNavigationAction(profilePage);
     }
 
@@ -20,42 +20,42 @@ public class GuestUserFlowsTests : BaseTest
     /// Validates that a guest can move from Profile notice to Login page.
     /// </summary>
     [Test]
-    public void e2e_guestFromProfile_canNavigateToLoginPage()
+    public void E2E_GuestFromProfile_CanNavigateToLoginPage()
     {
         var loginPage = new LoginPage(DriverManager.CurrentDriver);
 
-        navigateFromProfileNotice(p => p.openLoginFromNotice());
+        NavigateFromProfileNotice(p => p.OpenLoginFromNotice());
 
-        Assert.That(loginPage.isOnLoginPage(), Is.True);
-        Assert.That(loginPage.isLoginFormVisible(), Is.True);
+        Assert.That(loginPage.IsOnLoginPage(), Is.True);
+        Assert.That(loginPage.IsLoginFormVisible(), Is.True);
     }
 
     /// <summary>
     /// Validates that a guest can move from Profile notice to Register page.
     /// </summary>
     [Test]
-    public void e2e_guestFromProfile_canNavigateToRegisterPage()
+    public void E2E_GuestFromProfile_CanNavigateToRegisterPage()
     {
         var registerPage = new RegisterPage(DriverManager.CurrentDriver);
 
-        navigateFromProfileNotice(p => p.openLoginFromNotice());
+        NavigateFromProfileNotice(p => p.OpenRegisterFromNotice());
 
-        Assert.That(registerPage.isOnRegisterPage(), Is.True);
-        Assert.That(registerPage.isElementVisible(RegisterPage.RegisterElement.RegisterHeading), Is.True);
+        Assert.That(registerPage.IsOnRegisterPage(), Is.True);
+        Assert.That(registerPage.IsElementVisible(RegisterPage.RegisterElement.RegisterHeading), Is.True);
     }
 
     /// <summary>
     /// Validates that a guest can move from Login page to Book Store page.
     /// </summary>
     [Test]
-    public void e2e_guestFromLogin_canNavigateToBookStorePage()
+    public void E2E_GuestFromLogin_CanNavigateToBookStorePage()
     {
-        var loginPage = openLoginPage();
+        var loginPage = OpenLoginPage();
         var bookStorePage = new BookStorePage(DriverManager.CurrentDriver);
 
-        loginPage.openBookStore();
+        loginPage.OpenBookStore();
 
-        Assert.That(bookStorePage.isOnBookStorePage(), Is.True);
-        Assert.That(bookStorePage.isSearchTextboxVisible(), Is.True);
+        Assert.That(bookStorePage.IsOnBookStorePage(), Is.True);
+        Assert.That(bookStorePage.IsSearchTextboxVisible(), Is.True);
     }
 }

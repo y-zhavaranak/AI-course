@@ -11,34 +11,34 @@ public class BookStorePage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Checks whether current route is the Book Store page.
     /// </summary>
-    public bool isOnBookStorePage()
+    public bool IsOnBookStorePage()
     {
-        return isCurrentUrlContaining("/books");
+        return IsCurrentUrlContaining("/books");
     }
 
     /// <summary>
     /// Checks whether the Book Store heading is visible.
     /// </summary>
-    public bool isBookStoreHeadingVisible()
+    public bool IsBookStoreHeadingVisible()
     {
-        return isVisible(getBookStoreHeading());
+        return IsVisible(GetBookStoreHeading());
     }
 
     /// <summary>
     /// Checks whether the search textbox is visible.
     /// </summary>
-    public bool isSearchTextboxVisible()
+    public bool IsSearchTextboxVisible()
     {
-        return isVisible(getSearchTextbox());
+        return IsVisible(GetSearchTextbox());
     }
 
-    private static By getBookStoreHeading()
+    private static By GetBookStoreHeading()
     {
-        return SelectorFactory.getByRole("heading", "Book Store");
+        return SelectorFactory.GetByRole("heading", "Book Store");
     }
 
-    private static By getSearchTextbox()
+    private static By GetSearchTextbox()
     {
-        return SelectorFactory.getByRole("textbox", "Type to search");
+        return SelectorFactory.GetByRole("textbox", "Type to search");
     }
 }

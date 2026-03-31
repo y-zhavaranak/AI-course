@@ -12,13 +12,13 @@ public class SideMenuComponent(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Opens the My Info profile section.
     /// </summary>
-    public void openMyInfo()
+    public void OpenMyInfo()
     {
-        click(getMyInfoLink());
+        Click(GetMyInfoLink());
     }
 
-    private static By getMyInfoLink()
+    private static By GetMyInfoLink()
     {
-        return SelectorFactory.getByRole("link", "My Info");
+        return SelectorFactory.GetByRole("link", "My Info");
     }
 }

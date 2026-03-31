@@ -15,36 +15,37 @@ public class RegisterPage(IWebDriver driver) : BasePage(driver)
     }
 
     /// <summary>
-    /// Checks whether current route is the register page.    /// </summary>
-    public bool isOnRegisterPage()
+    /// Checks whether current route is the register page.
+    /// </summary>
+    public bool IsOnRegisterPage()
     {
-        return isCurrentUrlContaining("/register");
+        return IsCurrentUrlContaining("/register");
     }
 
     /// <summary>
-    /// Checks whether the first name field is visible.
     /// Checks whether the requested register page element is visible.
-    public bool isElementVisible(RegisterElement element)
+    /// </summary>
+    public bool IsElementVisible(RegisterElement element)
     {
-        return isVisible(getSelectorFor(element));
+        return IsVisible(GetSelectorFor(element));
     }
 
-    private static By getRegisterHeading()
+    private static By GetRegisterHeading()
     {
-        return SelectorFactory.getByRole("heading", "Register");
+        return SelectorFactory.GetByRole("heading", "Register");
     }
 
-    private static By getFirstNameInput()
+    private static By GetFirstNameInput()
     {
-        return SelectorFactory.getByRole("textbox", "First Name");
+        return SelectorFactory.GetByRole("textbox", "First Name");
     }
 
-    private static By getSelectorFor(RegisterElement element)
+    private static By GetSelectorFor(RegisterElement element)
     {
         return element switch
         {
-            RegisterElement.RegisterHeading => getRegisterHeading(),
-            RegisterElement.FirstNameField => getFirstNameInput(),
+            RegisterElement.RegisterHeading => GetRegisterHeading(),
+            RegisterElement.FirstNameField => GetFirstNameInput(),
             _ => throw new ArgumentOutOfRangeException(nameof(element), element, "Unsupported register element.")
         };
     }

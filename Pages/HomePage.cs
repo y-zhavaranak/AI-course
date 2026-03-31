@@ -10,7 +10,7 @@ public class HomePage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Opens a home page using base URL.
     /// </summary>
-    public void open(string baseUrl)
+    public void Open(string baseUrl)
     {
         Driver.Navigate().GoToUrl(baseUrl);
     }
@@ -18,7 +18,7 @@ public class HomePage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Returns current page title.
     /// </summary>
-    public string getPageTitle()
+    public string GetPageTitle()
     {
         return Driver.Title;
     }

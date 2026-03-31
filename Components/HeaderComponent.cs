@@ -9,23 +9,23 @@ namespace AutomationFramework.Components;
 /// </summary>
 public class HeaderComponent
 {
-    private readonly WaitHelper wait;
+    private readonly WaitHelper _wait;
 
-    private readonly By headingLocator = SelectorFactory.getByRole("heading", "Dashboard");
+    private readonly By _headingLocator = SelectorFactory.GetByRole("heading", "Dashboard");
 
     /// <summary>
     /// Initializes header component dependencies.
     /// </summary>
     public HeaderComponent(IWebDriver driver, int explicitWaitSeconds)
     {
-        wait = new WaitHelper(driver, explicitWaitSeconds);
+        _wait = new WaitHelper(driver, explicitWaitSeconds);
     }
 
     /// <summary>
     /// Gets heading text from the header area.
     /// </summary>
-    public string getHeadingText()
+    public string GetHeadingText()
     {
-        return wait.waitForVisible(headingLocator).Text;
+        return _wait.WaitForVisible(_headingLocator).Text;
     }
 }

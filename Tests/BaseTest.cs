@@ -16,7 +16,7 @@ public abstract class BaseTest
     /// <summary>
     /// Creates a fresh browser session before each test.
     /// </summary>
-    public void setUp()
+    public void SetUp()
     {
         Settings = ConfigurationManager.Settings;
         var driver = DriverFactory.CreateWebDriver(Settings);
@@ -27,28 +27,28 @@ public abstract class BaseTest
     /// <summary>
     /// Cleans up browser resources after each test.
     /// </summary>
-    public void tearDown()
+    public void TearDown()
     {
         DriverManager.QuitDriver();
     }
-    
+
     /// <summary>
     /// Creates and opens the profile page using the configured base URL.
     /// </summary>
-    protected ProfilePage openProfilePage()
+    protected ProfilePage OpenProfilePage()
     {
         var profilePage = new ProfilePage(DriverManager.CurrentDriver);
-        profilePage.open(Settings.BaseUrl);
+        profilePage.Open(Settings.BaseUrl);
         return profilePage;
     }
 
     /// <summary>
     /// Creates and opens the login page using the configured base URL.
     /// </summary>
-    protected LoginPage openLoginPage()
+    protected LoginPage OpenLoginPage()
     {
         var loginPage = new LoginPage(DriverManager.CurrentDriver);
-        loginPage.open(Settings.BaseUrl);
+        loginPage.Open(Settings.BaseUrl);
         return loginPage;
     }
 }

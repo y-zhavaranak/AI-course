@@ -10,10 +10,10 @@ public static class SelectorFactory
     /// <summary>
     /// Builds a selector by semantic role and accessible name.
     /// </summary>
-    public static By getByRole(string role, string name)
+    public static By GetByRole(string role, string name)
     {
         var normalizedRole = role.Trim().ToLowerInvariant();
-        var lowerValue = toXPathLiteral(name.Trim().ToLowerInvariant());
+        var lowerValue = ToXPathLiteral(name.Trim().ToLowerInvariant());
 
         return normalizedRole switch
         {
@@ -28,16 +28,16 @@ public static class SelectorFactory
     /// <summary>
     /// Builds a selector by associated form-field label text.
     /// </summary>
-    public static By getByLabel(string label)
+    public static By GetByLabel(string label)
     {
-        var value = toXPathLiteral(label.Trim());
+        var value = ToXPathLiteral(label.Trim());
         return By.XPath($"//*[@id = //label[normalize-space()={value}]/@for] | //label[normalize-space()={value}]/following::input[1] | //label[normalize-space()={value}]/following::textarea[1] | //label[normalize-space()={value}]/following::select[1]");
     }
 
     /// <summary>
     /// Builds a selector by data-testid value.
     /// </summary>
-    public static By getByTestId(string testId)
+    public static By GetByTestId(string testId)
     {
         return By.CssSelector($"[data-testid='{testId}']");
     }
@@ -45,7 +45,7 @@ public static class SelectorFactory
     /// <summary>
     /// Converts text to a safe XPath literal.
     /// </summary>
-    public static string toXPathLiteral(string value)
+    public static string ToXPathLiteral(string value)
     {
         if (!value.Contains('\''))
         {

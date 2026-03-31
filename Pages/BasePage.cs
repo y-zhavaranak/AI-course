@@ -24,9 +24,9 @@ public abstract class BasePage
     /// <summary>
     /// Clicks a visible and clickable element.
     /// </summary>
-    protected void click(By by)
+    protected void Click(By by)
     {
-        var element = Wait.waitForClickable(by);
+        var element = Wait.WaitForClickable(by);
         ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", element);
 
         try
@@ -42,9 +42,9 @@ public abstract class BasePage
     /// <summary>
     /// Enters text into a visible input element.
     /// </summary>
-    protected void type(By by, string text)
+    protected void Type(By by, string text)
     {
-        var element = Wait.waitForVisible(by);
+        var element = Wait.WaitForVisible(by);
         element.Clear();
         element.SendKeys(text);
     }
@@ -52,11 +52,11 @@ public abstract class BasePage
     /// <summary>
     /// Checks whether a visible element can be found.
     /// </summary>
-    protected bool isVisible(By by)
+    protected bool IsVisible(By by)
     {
         try
         {
-            Wait.waitForVisible(by);
+            Wait.WaitForVisible(by);
             return true;
         }
         catch (WebDriverTimeoutException)
@@ -68,23 +68,23 @@ public abstract class BasePage
     /// <summary>
     /// Gets text of a visible element.
     /// </summary>
-    protected string getText(By by)
+    protected string GetText(By by)
     {
-        return Wait.waitForVisible(by).Text;
+        return Wait.WaitForVisible(by).Text;
     }
 
     /// <summary>
     /// Gets an attribute value of a visible element.
     /// </summary>
-    protected string getAttribute(By by, string attributeName)
+    protected string GetAttribute(By by, string attributeName)
     {
-        return Wait.waitForVisible(by).GetAttribute(attributeName) ?? string.Empty;
+        return Wait.WaitForVisible(by).GetAttribute(attributeName) ?? string.Empty;
     }
 
     /// <summary>
     /// Checks whether current browser URL contains expected path segment.
     /// </summary>
-    protected bool isCurrentUrlContaining(string expectedPathSegment)
+    protected bool IsCurrentUrlContaining(string expectedPathSegment)
     {
         return Driver.Url.Contains(expectedPathSegment, StringComparison.OrdinalIgnoreCase);
     }

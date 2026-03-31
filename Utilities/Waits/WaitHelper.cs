@@ -9,31 +9,31 @@ namespace AutomationFramework.Utilities.Waits;
 /// </summary>
 public class WaitHelper
 {
-    private readonly IWebDriver driver;
-    private readonly WebDriverWait wait;
+    private readonly IWebDriver _driver;
+    private readonly WebDriverWait _wait;
 
     /// <summary>
     /// Initializes wait helper with a driver and timeout.
     /// </summary>
     public WaitHelper(IWebDriver webDriver, int explicitWaitSeconds)
     {
-        driver = webDriver;
-        wait = new WebDriverWait(driver, TimeSpan.FromSeconds(explicitWaitSeconds));
+        _driver = webDriver;
+        _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(explicitWaitSeconds));
     }
 
     /// <summary>
     /// Waits until an element is visible and returns it.
     /// </summary>
-    public IWebElement waitForVisible(By by)
+    public IWebElement WaitForVisible(By by)
     {
-        return wait.Until(ExpectedConditions.ElementIsVisible(by));
+        return _wait.Until(ExpectedConditions.ElementIsVisible(by));
     }
 
     /// <summary>
     /// Waits until an element is clickable and returns it.
     /// </summary>
-    public IWebElement waitForClickable(By by)
+    public IWebElement WaitForClickable(By by)
     {
-        return wait.Until(ExpectedConditions.ElementToBeClickable(by));
+        return _wait.Until(ExpectedConditions.ElementToBeClickable(by));
     }
 }

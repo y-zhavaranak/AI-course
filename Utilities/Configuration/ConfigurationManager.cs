@@ -4,9 +4,9 @@ namespace AutomationFramework.Utilities.Configuration;
 
 public static class ConfigurationManager
 {
-    private static readonly Lazy<TestSettings> SettingsLazy = new(LoadSettings);
+    private static readonly Lazy<TestSettings> _settingsLazy = new(LoadSettings);
 
-    public static TestSettings Settings => SettingsLazy.Value;
+    public static TestSettings Settings => _settingsLazy.Value;
 
     private static TestSettings LoadSettings()
     {

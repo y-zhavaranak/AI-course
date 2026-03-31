@@ -12,42 +12,42 @@ public class ProfileNoticeComponent(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Checks if the login link is visible in the notice.
     /// </summary>
-    public bool isLoginLinkVisible()
+    public bool IsLoginLinkVisible()
     {
-        return isVisible(getLoginLink());
+        return IsVisible(GetLoginLink());
     }
 
     /// <summary>
     /// Checks if the register link is visible in the notice.
     /// </summary>
-    public bool isRegisterLinkVisible()
+    public bool IsRegisterLinkVisible()
     {
-        return isVisible(getRegisterLink());
+        return IsVisible(GetRegisterLink());
     }
 
     /// <summary>
     /// Opens the login page through the guest notice link.
     /// </summary>
-    public void openLoginFromNotice()
+    public void OpenLoginFromNotice()
     {
-        click(getLoginLink());
+        Click(GetLoginLink());
     }
 
     /// <summary>
     /// Opens the register page through the guest notice link.
     /// </summary>
-    public void openRegisterFromNotice()
+    public void OpenRegisterFromNotice()
     {
-        click(getRegisterLink());
+        Click(GetRegisterLink());
     }
 
-    private static By getLoginLink()
+    private static By GetLoginLink()
     {
-        return SelectorFactory.getByRole("link", "login");
+        return SelectorFactory.GetByRole("link", "login");
     }
 
-    private static By getRegisterLink()
+    private static By GetRegisterLink()
     {
-        return SelectorFactory.getByRole("link", "register");
+        return SelectorFactory.GetByRole("link", "register");
     }
 }

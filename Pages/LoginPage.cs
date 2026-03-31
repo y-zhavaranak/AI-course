@@ -11,7 +11,7 @@ public class LoginPage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Opens the login page.
     /// </summary>
-    public void open(string baseUrl)
+    public void Open(string baseUrl)
     {
         Driver.Navigate().GoToUrl($"{baseUrl.TrimEnd('/')}/login");
     }
@@ -19,54 +19,54 @@ public class LoginPage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Performs login with provided credentials.
     /// </summary>
-    public void loginAs(string username, string password)
+    public void LoginAs(string username, string password)
     {
-        type(getUsernameInput(), username);
-        type(getPasswordInput(), password);
-        click(getLoginButton());
+        Type(GetUsernameInput(), username);
+        Type(GetPasswordInput(), password);
+        Click(GetLoginButton());
     }
 
     /// <summary>
     /// Checks if the login form is visible.
     /// </summary>
-    public bool isLoginFormVisible()
+    public bool IsLoginFormVisible()
     {
-        return isVisible(getUsernameInput()) && isVisible(getPasswordInput());
+        return IsVisible(GetUsernameInput()) && IsVisible(GetPasswordInput());
     }
 
     /// <summary>
     /// Checks whether current route is the login page.
     /// </summary>
-    public bool isOnLoginPage()
+    public bool IsOnLoginPage()
     {
-        return isCurrentUrlContaining("/login");
+        return IsCurrentUrlContaining("/login");
     }
 
     /// <summary>
     /// Opens the Book Store page from login page navigation.
     /// </summary>
-    public void openBookStore()
+    public void OpenBookStore()
     {
-        click(getBookStoreLink());
+        Click(GetBookStoreLink());
     }
 
-    private static By getUsernameInput()
+    private static By GetUsernameInput()
     {
-        return SelectorFactory.getByRole("textbox", "UserName");
+        return SelectorFactory.GetByRole("textbox", "UserName");
     }
 
-    private static By getPasswordInput()
+    private static By GetPasswordInput()
     {
-        return SelectorFactory.getByRole("textbox", "Password");
+        return SelectorFactory.GetByRole("textbox", "Password");
     }
 
-    private static By getLoginButton()
+    private static By GetLoginButton()
     {
-        return SelectorFactory.getByRole("button", "Login");
+        return SelectorFactory.GetByRole("button", "Login");
     }
 
-    private static By getBookStoreLink()
+    private static By GetBookStoreLink()
     {
-        return SelectorFactory.getByRole("link", "Book Store");
+        return SelectorFactory.GetByRole("link", "Book Store");
     }
 }

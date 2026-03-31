@@ -9,12 +9,12 @@ namespace AutomationFramework.Pages;
 /// </summary>
 public class ProfilePage(IWebDriver driver) : BasePage(driver)
 {
-    private readonly ProfileNoticeComponent profileNotice = new(driver);
+    private readonly ProfileNoticeComponent _profileNotice = new(driver);
 
     /// <summary>
     /// Opens the DemoQA profile page.
     /// </summary>
-    public void open(string baseUrl)
+    public void Open(string baseUrl)
     {
         Driver.Navigate().GoToUrl($"{baseUrl.TrimEnd('/')}/profile");
     }
@@ -22,45 +22,45 @@ public class ProfilePage(IWebDriver driver) : BasePage(driver)
     /// <summary>
     /// Checks whether the Profile navigation link is visible.
     /// </summary>
-    public bool isProfileNavigationLinkVisible()
+    public bool IsProfileNavigationLinkVisible()
     {
-        return isVisible(getProfileNavigationLink());
+        return IsVisible(GetProfileNavigationLink());
     }
 
     /// <summary>
     /// Checks whether login link is visible in guest notice.
     /// </summary>
-    public bool isLoginLinkVisible()
+    public bool IsLoginLinkVisible()
     {
-        return profileNotice.isLoginLinkVisible();
+        return _profileNotice.IsLoginLinkVisible();
     }
 
     /// <summary>
     /// Checks whether register link is visible in guest notice.
     /// </summary>
-    public bool isRegisterLinkVisible()
+    public bool IsRegisterLinkVisible()
     {
-        return profileNotice.isRegisterLinkVisible();
+        return _profileNotice.IsRegisterLinkVisible();
     }
 
     /// <summary>
     /// Navigates from profile notice to login page.
     /// </summary>
-    public void openLoginFromNotice()
+    public void OpenLoginFromNotice()
     {
-        profileNotice.openLoginFromNotice();
+        _profileNotice.OpenLoginFromNotice();
     }
 
     /// <summary>
     /// Navigates from profile notice to register page.
     /// </summary>
-    public void openRegisterFromNotice()
+    public void OpenRegisterFromNotice()
     {
-        profileNotice.openRegisterFromNotice();
+        _profileNotice.OpenRegisterFromNotice();
     }
 
-    private static By getProfileNavigationLink()
+    private static By GetProfileNavigationLink()
     {
-        return SelectorFactory.getByRole("link", "Profile");
+        return SelectorFactory.GetByRole("link", "Profile");
     }
 }

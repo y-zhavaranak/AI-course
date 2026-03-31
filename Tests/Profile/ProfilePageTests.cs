@@ -14,32 +14,32 @@ public class ProfilePageTests : BaseTest
     /// Validates that profile navigation link is visible on profile page.
     /// </summary>
     [Test]
-    public void profilePage_shouldDisplayProfileNavigationLink()
+    public void ProfilePage_ShouldDisplayProfileNavigationLink()
     {
-        var profilePage = openProfilePage();
+        var profilePage = OpenProfilePage();
 
-        Assert.That(profilePage.isProfileNavigationLinkVisible(), Is.True);
+        Assert.That(profilePage.IsProfileNavigationLinkVisible(), Is.True);
     }
 
     /// <summary>
     /// Validates that login link is visible for guest users on profile page.
     /// </summary>
     [Test]
-    public void profilePage_shouldDisplayLoginLinkForGuests()
+    public void ProfilePage_ShouldDisplayLoginLinkForGuests()
     {
-        var profilePage = openProfilePage();
+        var profilePage = OpenProfilePage();
 
-        Assert.That(profilePage.isLoginLinkVisible(), Is.True);
+        Assert.That(profilePage.IsLoginLinkVisible(), Is.True);
     }
 
     /// <summary>
     /// Validates that register link is visible for guest users on profile page.
     /// </summary>
     [Test]
-    public void profilePage_shouldDisplayRegisterLinkForGuests()
+    public void ProfilePage_ShouldDisplayRegisterLinkForGuests()
     {
-        var profilePage = openProfilePage();
+        var profilePage = OpenProfilePage();
 
-        Assert.That(profilePage.isRegisterLinkVisible(), Is.True);
+        Assert.That(profilePage.IsRegisterLinkVisible(), Is.True);
     }
 }
