@@ -2,6 +2,7 @@ using AutomationFramework.Utilities.Configuration;
 using AutomationFramework.Utilities.Driver;
 using AutomationFramework.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace AutomationFramework.Tests;
 
@@ -37,9 +38,7 @@ public abstract class BaseTest
     /// </summary>
     protected ProfilePage OpenProfilePage()
     {
-        var profilePage = new ProfilePage(DriverManager.CurrentDriver);
-        profilePage.Open(Settings.BaseUrl);
-        return profilePage;
+        return OpenPage(driver => new ProfilePage(driver), page => page.Open(Settings.BaseUrl));
     }
 
     /// <summary>
@@ -47,8 +46,13 @@ public abstract class BaseTest
     /// </summary>
     protected LoginPage OpenLoginPage()
     {
-        var loginPage = new LoginPage(DriverManager.CurrentDriver);
-        loginPage.Open(Settings.BaseUrl);
-        return loginPage;
+        return OpenPage(driver => new LoginPage(driver), page => page.Open(Settings.BaseUrl));
+    }
+
+    private TPage OpenPage<TPage>(Func<IWebDriver, TPage> pageFactory, Action<TPage> openAction)
+    {
+        var page = pageFactory(DriverManager.CurrentDriver);
+        openAction(page);
+        return page;
     }
 }

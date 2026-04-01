@@ -10,15 +10,19 @@ namespace AutomationFramework.Tests.Profile;
 [TestFixture]
 public class ProfilePageTests : BaseTest
 {
+    private void AssertProfileCondition(Func<ProfilePage, bool> condition)
+    {
+        var profilePage = OpenProfilePage();
+        Assert.That(condition(profilePage), Is.True);
+    }
+
     /// <summary>
     /// Validates that profile navigation link is visible on profile page.
     /// </summary>
     [Test]
     public void ProfilePage_ShouldDisplayProfileNavigationLink()
     {
-        var profilePage = OpenProfilePage();
-
-        Assert.That(profilePage.IsProfileNavigationLinkVisible(), Is.True);
+        AssertProfileCondition(profilePage => profilePage.IsProfileNavigationLinkVisible());
     }
 
     /// <summary>
@@ -27,9 +31,7 @@ public class ProfilePageTests : BaseTest
     [Test]
     public void ProfilePage_ShouldDisplayLoginLinkForGuests()
     {
-        var profilePage = OpenProfilePage();
-
-        Assert.That(profilePage.IsLoginLinkVisible(), Is.True);
+        AssertProfileCondition(profilePage => profilePage.IsLoginLinkVisible());
     }
 
     /// <summary>
@@ -38,8 +40,6 @@ public class ProfilePageTests : BaseTest
     [Test]
     public void ProfilePage_ShouldDisplayRegisterLinkForGuests()
     {
-        var profilePage = OpenProfilePage();
-
-        Assert.That(profilePage.IsRegisterLinkVisible(), Is.True);
+        AssertProfileCondition(profilePage => profilePage.IsRegisterLinkVisible());
     }
 }

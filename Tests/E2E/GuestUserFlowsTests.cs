@@ -50,12 +50,20 @@ public class GuestUserFlowsTests : BaseTest
     [Test]
     public void E2E_GuestFromLogin_CanNavigateToBookStorePage()
     {
+        const int rowsPerPage = 10;
+
         var loginPage = OpenLoginPage();
         var bookStorePage = new BookStorePage(DriverManager.CurrentDriver);
 
         loginPage.OpenBookStore();
+        var rowsPerPageWasSelected = bookStorePage.TrySelectRowsPerPage(rowsPerPage);
 
         Assert.That(bookStorePage.IsOnBookStorePage(), Is.True);
         Assert.That(bookStorePage.IsSearchTextboxVisible(), Is.True);
+
+        if (rowsPerPageWasSelected)
+        {
+            Assert.That(bookStorePage.GetSelectedRowsPerPageValue(), Is.EqualTo(rowsPerPage.ToString()));
+        }
     }
 }
