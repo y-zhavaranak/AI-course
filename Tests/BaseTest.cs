@@ -42,11 +42,19 @@ public abstract class BaseTest
     }
 
     /// <summary>
+    /// Creates and opens the authentication page using the configured base URL.
+    /// </summary>
+    protected AuthPage OpenAuthPage()
+    {
+        return OpenPage(driver => new AuthPage(driver), page => page.Open(Settings.BaseUrl));
+    }
+
+    /// <summary>
     /// Creates and opens the login page using the configured base URL.
     /// </summary>
-    protected LoginPage OpenLoginPage()
+    protected AuthPage OpenLoginPage()
     {
-        return OpenPage(driver => new LoginPage(driver), page => page.Open(Settings.BaseUrl));
+        return OpenAuthPage();
     }
 
     private TPage OpenPage<TPage>(Func<IWebDriver, TPage> pageFactory, Action<TPage> openAction)

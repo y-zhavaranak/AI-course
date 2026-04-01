@@ -22,7 +22,7 @@ public class GuestUserFlowsTests : BaseTest
     [Test]
     public void E2E_GuestFromProfile_CanNavigateToLoginPage()
     {
-        var loginPage = new LoginPage(DriverManager.CurrentDriver);
+        var loginPage = new AuthPage(DriverManager.CurrentDriver);
 
         NavigateFromProfileNotice(p => p.OpenLoginFromNotice());
 
@@ -52,7 +52,7 @@ public class GuestUserFlowsTests : BaseTest
     {
         const int rowsPerPage = 10;
 
-        var loginPage = OpenLoginPage();
+        var loginPage = OpenAuthPage();
         var bookStorePage = new BookStorePage(DriverManager.CurrentDriver);
 
         loginPage.OpenBookStore();
