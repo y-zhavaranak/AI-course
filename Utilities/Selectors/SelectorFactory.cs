@@ -47,6 +47,11 @@ public static class SelectorFactory
     /// </summary>
     public static string ToXPathLiteral(string value)
     {
+        if (string.IsNullOrEmpty(value))
+        {
+            return "''";
+        }
+
         if (!value.Contains('\''))
         {
             return $"'{value}'";

@@ -47,6 +47,7 @@ public class ResultsPage(IWebDriver driver) : BasePage(driver)
     private static By GetResultsContainer() => By.Id("inventory_container");
 
     private static By GetSortDropdown() => By.CssSelector("[data-testid='product-sort-container']");
+    
     private static By GetPriceLabels() => By.CssSelector("[data-test='inventory-item-price']");
 
     private static By GetProductNameLabels() => By.CssSelector("[data-test='inventory-item-name']");
